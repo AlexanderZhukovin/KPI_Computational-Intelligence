@@ -1,0 +1,9 @@
+path: yolo_dataset
+train: images/train
+val: images/val
+
+names:
+  0: forward
+  1: backward
+  2: left
+  3: right
