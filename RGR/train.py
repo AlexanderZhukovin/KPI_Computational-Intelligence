@@ -11,6 +11,5 @@ if __name__ == '__main__':
         degrees=10,
         scale=0.5,
         shear=2.0,
-        flipud=0.1,
-        fliplr=0.5
+        flipud = 0.3
     )
