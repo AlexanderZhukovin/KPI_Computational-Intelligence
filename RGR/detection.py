@@ -5,7 +5,6 @@ from ultralytics import YOLO
 def main():
     model = YOLO("yolo_nn/yolov8n/weights/best.pt")
     model.to("cuda")
-    print("Model device:", model.device)
     cap = cv2.VideoCapture(0)
 
     while True:
