@@ -3,14 +3,12 @@ import time
 import cv2
 from ultralytics import YOLO
 
-
 HOST = '127.0.0.1'
 PORT = 65432
 
 model = YOLO("D:/Універ/Інтелектуальні обчислення/RGR/yolo_nn/yolov8n/weights/best.pt")
 model.to("cuda")
 cap = cv2.VideoCapture(0)
-
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     s.bind((HOST, PORT))
@@ -27,11 +25,16 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
 
             results = model.predict(source=frame, show=False, verbose=False)
             result = results[0]
+
+            annotated_frame = result.plot()
+            cv2.imshow("YOLO Camera", annotated_frame)
+
             classes = result.boxes.cls.cpu().numpy()
             if len(classes) > 0:
-                command = model.names[int(result.boxes.cls.cpu().numpy()[0])]
+                command = model.names[int(classes[0])]
             else:
                 command = "STAY CALM!!!"
+
             try:
                 print(f"Sending: {command}")
                 conn.sendall((command + "\n").encode("utf-8"))
